@@ -1,0 +1,465 @@
+<title>Rizal's Unsent Drafts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --side:#ECEDF0; --list:#F6F6F8; --paper:#FFFFFF; --ink:#1A1B20; --muted:#666A74; --line:#E0E1E6;
+  --accent:#9A6B12; --accent-soft:#F6EBD3; --sel:#F1E2BF;
+  --anno:#3550C8; --anno-bg:#EEF1FD; --seal:#B5463A; --rule:#EEF0F4;
+  --f-ui:"Inter", "Segoe UI", system-ui, sans-serif;
+  --f-note:"Newsreader", Georgia, "Times New Roman", serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --side:#16171B; --list:#1B1C21; --paper:#212228; --ink:#ECECEF; --muted:#9EA1AB; --line:#30323A;
+  --accent:#DDAB4A; --accent-soft:#3A311E; --sel:#43381F;
+  --anno:#9AAAFF; --anno-bg:#232A46; --seal:#E07563; --rule:#292B33; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --side:#16171B; --list:#1B1C21; --paper:#212228; --ink:#ECECEF; --muted:#9EA1AB; --line:#30323A;
+  --accent:#DDAB4A; --accent-soft:#3A311E; --sel:#43381F;
+  --anno:#9AAAFF; --anno-bg:#232A46; --seal:#E07563; --rule:#292B33; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:14px;line-height:1.45;overflow:hidden}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+button{font:inherit;color:inherit}
+svg{flex:none}
+
+.app{height:100%;display:grid;grid-template-columns:220px 300px minmax(0,1fr)}
+.pane{min-width:0;min-height:0;display:flex;flex-direction:column}
+
+.side{background:var(--side);border-right:1px solid var(--line);padding:18px 10px 14px max(10px,env(safe-area-inset-left,0px))}
+.acct{display:flex;align-items:center;gap:10px;padding:0 8px 18px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);font-weight:700;font-size:12px;flex:none}
+.acct b{display:block;font-size:13.5px;line-height:1.2}
+.acct span{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.grp{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 8px 6px}
+.folder{width:100%;display:flex;align-items:center;gap:9px;border:0;background:none;padding:8px;border-radius:8px;cursor:pointer;text-align:left;font-size:13.5px}
+.folder svg{color:var(--accent)}
+.folder .n{margin-left:auto;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.folder[aria-pressed="true"]{background:var(--sel);font-weight:600}
+.side .hint{margin-top:auto;font-size:11.5px;color:var(--muted);padding:8px;line-height:1.7}
+kbd{font-family:var(--f-mono);font-size:10.5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--paper)}
+
+.list{background:var(--list);border-right:1px solid var(--line)}
+.lhead{padding:16px 14px 10px;display:grid;gap:10px;border-bottom:1px solid var(--line)}
+.lhead h2{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.lhead .sub{font-size:12px;color:var(--muted)}
+.seg{display:none;grid-template-columns:repeat(3,1fr);background:var(--side);border-radius:9px;padding:2px}
+.seg button{border:0;background:none;padding:7px 4px;border-radius:7px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.search{display:flex;align-items:center;gap:6px;background:var(--side);border-radius:8px;padding:6px 9px;color:var(--muted)}
+.search input{border:0;background:none;outline:none;font:inherit;color:var(--ink);width:100%;min-width:0}
+.items{overflow-y:auto;flex:1;padding:6px 8px 20px}
+.sec{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:12px 8px 4px;display:flex;gap:6px;align-items:center}
+.item{width:100%;display:grid;gap:2px;text-align:left;border:0;background:none;padding:10px;border-radius:9px;cursor:pointer;border-bottom:1px solid var(--line)}
+.item b{font-size:13.5px;font-weight:600;display:flex;gap:6px;align-items:center;min-width:0}
+.item b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item small{font-size:12px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item small i{font-style:normal;color:var(--ink);margin-right:6px;font-variant-numeric:tabular-nums}
+.item[aria-current="true"]{background:var(--sel);border-bottom-color:transparent}
+.item svg{color:var(--muted)}
+.empty{padding:20px 10px;color:var(--muted);font-size:13px}
+
+.note-pane{background:var(--paper)}
+.bar{display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px 16px;border-bottom:1px solid var(--line);min-height:54px;flex-wrap:wrap}
+.back{display:none;border:0;background:none;color:var(--accent);font-weight:600;align-items:center;gap:2px;cursor:pointer;padding:6px 4px}
+.crumb{font-size:12px;color:var(--muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.versions{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.versions .lbl{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.versions button{display:flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.versions button:hover{border-color:var(--accent)}
+.versions button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.scroll{overflow-y:auto;flex:1}
+.note{max-width:720px;margin:0 auto;padding:22px max(20px,env(safe-area-inset-right,0px)) 60px max(20px,env(safe-area-inset-left,0px));display:grid;gap:16px;font-family:var(--f-note);font-size:18px;line-height:1.6}
+.note.ruled{background-image:repeating-linear-gradient(transparent 0 calc(1.6em - 1px),var(--rule) calc(1.6em - 1px) 1.6em);background-position:0 8px}
+.stamp{font-family:var(--f-ui);font-size:12px;color:var(--muted);text-align:center}
+.badge{justify-self:center;font-family:var(--f-ui);font-size:11px;font-weight:600;color:var(--anno);background:var(--anno-bg);border-radius:999px;padding:3px 10px;text-align:center}
+.note h1{margin:0;font-family:var(--f-note);font-weight:700;font-size:clamp(26px,3.6vw,34px);line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+.note h3{margin:6px 0 0;font-family:var(--f-ui);font-size:15px;font-weight:700}
+.note p{margin:0}
+.note ul,.note ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--f-ui)}
+.tags span{font-size:12px;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:999px}
+.voice{font-family:var(--f-note);color:var(--ink)}
+blockquote{margin:0;padding-left:16px;border-left:3px solid var(--accent);font-style:italic;font-size:21px;line-height:1.45}
+mark{background:linear-gradient(transparent 55%,var(--sel) 55%);color:inherit}
+.cap{font-family:var(--f-mono);font-size:12px;color:var(--muted);line-height:1.5}
+.attach{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:var(--f-ui);font-size:13.5px;line-height:1.5;background:var(--list)}
+.attach .doc{width:34px;height:42px;border-radius:4px;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;flex:none;color:var(--accent)}
+.attach b{display:block;font-size:13.5px}
+.attach span{color:var(--muted)}
+.anno{font-family:var(--f-ui);font-size:14px;line-height:1.55;background:var(--anno-bg);border-radius:12px;padding:12px 14px;display:grid;gap:6px}
+.anno .who{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--anno)}
+.meta{font-family:var(--f-ui);font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.status{font-family:var(--f-ui);font-size:13px;display:flex;gap:8px;align-items:center;color:var(--seal);border:1px solid var(--seal);border-radius:10px;padding:8px 12px}
+.strike{text-decoration:line-through;text-decoration-color:var(--seal);color:var(--muted)}
+.fields{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;font-family:var(--f-mono);font-size:13px;line-height:1.6;margin:0}
+.fields dt{color:var(--muted)}
+.fields dd{margin:0}
+.checks{list-style:none;padding:0!important;display:grid;gap:6px}
+.checks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.checks input{appearance:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--muted);margin:5px 0 0;flex:none;cursor:pointer;display:grid;place-items:center}
+.checks input:checked{background:var(--accent);border-color:var(--accent)}
+.checks input:checked::after{content:"";width:6px;height:10px;border:solid var(--paper);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.checks input:checked + span{color:var(--muted);text-decoration:line-through}
+hr{border:0;border-top:1px solid var(--line);margin:4px 0;width:100%}
+.profile{display:flex;gap:14px;align-items:center;font-family:var(--f-ui)}
+.profile .av{width:60px;height:60px;font-size:20px}
+.profile b{display:block;font-size:18px}
+.profile span{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:none;border:0;padding:0;font:inherit;text-align:left}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:540px;font-family:var(--f-ui);font-size:13.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{background:var(--list);font-weight:600;font-size:12px;color:var(--muted)}
+td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
+.note a{color:var(--accent)}
+.sources{font-family:var(--f-ui);font-size:14px}
+
+@media (max-width:1000px){ .app{grid-template-columns:270px minmax(0,1fr)} .side{display:none} .seg{display:grid} }
+@media (max-width:720px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .list{border-right:0;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+  .app[data-mobile="note"] .list{display:none}
+  .app[data-mobile="list"] .note-pane{display:none}
+  .back{display:flex}
+  .crumb{display:none}
+  .versions .lbl{display:none}
+  .note{font-size:17px}
+  blockquote{font-size:19px}
+}
+@media (prefers-reduced-motion:no-preference){ .note{animation:in .25s ease} @keyframes in{from{opacity:.4;transform:translateY(4px)}} }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-folder" viewBox="0 0 20 20"><path d="M2.5 5.5a1.5 1.5 0 0 1 1.5-1.5h3.6l1.6 1.8H16a1.5 1.5 0 0 1 1.5 1.5v7.7A1.5 1.5 0 0 1 16 16.5H4A1.5 1.5 0 0 1 2.5 15z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 20 20"><rect x="4.5" y="9" width="11" height="8" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 9V6.8a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-ear" viewBox="0 0 20 20"><path d="M6 8a4 4 0 1 1 8 0c0 2.5-2.5 3-2.5 5.5A2.5 2.5 0 0 1 9 16M8.5 8a1.5 1.5 0 1 1 3 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 20 20"><path d="M7.5 3h5l-.8 5 2.8 2.5v1H5.5v-1L8.3 8z M10 11.5V17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 20 20"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 20 20"><path d="M6 3h6l3 3v11H6z M12 3v3h3 M8 10h5 M8 13h5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m7.5 7.5 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="app" id="app" data-mobile="list">
+  <aside class="pane side" aria-label="Folders">
+    <div class="acct"><div class="av" aria-hidden="true">JR</div><div><b>José P. Rizal</b><span>@jprizal_1896</span></div></div>
+    <div class="grp" lang="es">Notas</div>
+    <button class="folder" type="button" data-folder="public" aria-pressed="true"><svg width="18" height="18"><use href="#i-folder"/></svg>For the public<span class="n" data-count="public"></span></button>
+    <button class="folder" type="button" data-folder="private" aria-pressed="false"><svg width="18" height="18"><use href="#i-lock"/></svg>Private papers<span class="n" data-count="private"></span></button>
+    <button class="folder" type="button" data-folder="reported" aria-pressed="false"><svg width="18" height="18"><use href="#i-ear"/></svg>Shared notes<span class="n" data-count="reported"></span></button>
+  </aside>
+
+  <section class="pane list" aria-label="Notes">
+    <div class="lhead">
+      <div><h2 id="list-title">For the public</h2><div class="sub" id="list-sub"></div></div>
+      <div class="seg" role="group" aria-label="Folder">
+        <button type="button" data-folder="public" aria-pressed="true">Public</button>
+        <button type="button" data-folder="private" aria-pressed="false">Private</button>
+        <button type="button" data-folder="reported" aria-pressed="false">Shared</button>
+      </div>
+      <label class="search"><svg width="15" height="15"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+    </div>
+    <div class="items" id="items"></div>
+  </section>
+
+  <section class="pane note-pane" aria-label="Open note">
+    <div class="bar">
+      <button class="back" id="back" type="button"><svg width="18" height="18"><use href="#i-back"/></svg>Notes</button>
+      <span class="crumb" id="crumb"></span>
+      <div class="versions" id="versions" role="group" aria-label="Versions of this entry"></div>
+    </div>
+    <div class="scroll" id="scroll" tabindex="-1">
+
+<article class="note" data-id="intro" data-node="intro" data-folder="pinned" data-title="Al que leyere" data-date="Dapitan" hidden>
+  <div class="stamp">Pinned · Dapitan, Mindanao</div>
+  <div class="profile"><div class="av" aria-hidden="true">JR</div><div><b>José Protacio Rizal</b><span>@jprizal_1896</span></div></div>
+  <p><i>Ophthalmologist. Ethnographer. Propagandist. Currently exiled in Dapitan.</i></p>
+  <p class="cap">Calamba, Laguna · b. 19 June 1861 · writes in Spanish, Tagalog, German, French</p>
+  <hr>
+  <h1 lang="es">Al que leyere</h1>
+  <p class="voice">To whoever, by chance or by design, should open these pages. I have kept, as every man of letters keeps, two sets of papers: those which I sent to the printer, having first weighed each word against the scissors of the censor, and those which I wrote for my friends and for myself in the hours when the censor sleeps. The first are known; the second, I fear, will be forgotten, or, what is worse, remembered only in such fragments as suit the purposes of whoever happens to quote them.</p>
+  <p class="voice">I do not ask the reader to believe the one over the other. I ask only that he do what I have done for so many years with the eyes of my patients: look first at the surface, which is clear and bright, and then, with patience and a good lamp, at what lies behind it.</p>
+  <h3>Entries, in order</h3>
+  <ol>
+    <li><button class="link" type="button" data-go="monument">Who built the monument?</button></li>
+    <li><button class="link" type="button" data-go="reform">Assimilation vs. Disillusionment</button> · 1887–1891</li>
+    <li><button class="link" type="button" data-go="indolence">The Indolence Counter-Narrative</button> · 1890–1892</li>
+    <li><button class="link" type="button" data-go="dapitan">The Katipunan Dilemma</button> · 1896</li>
+    <li><button class="link" type="button" data-go="synthesis">Algorithm summary</button></li>
+  </ol>
+  <p class="voice" style="font-size:21px">In high school, we only see his public feed. Open his drafts to see the contradictions behind the monument.</p>
+</article>
+
+<article class="note" data-id="monument" data-node="monument" data-folder="pinned" data-title="Who built the monument?" data-date="1898–1969" hidden>
+  <div class="stamp">Pinned</div>
+  <h1>Who built the monument?</h1>
+  <div class="tags"><span>#historiography</span></div>
+  <p>Before taking the textbook Rizal apart, it helps to know who put him together.</p>
+  <ul>
+    <li><b>1898.</b> Aguinaldo’s revolutionary government declared 30 December a national day of mourning for Rizal.</li>
+    <li><b>1902.</b> The American Philippine Commission made Rizal Day an official holiday.</li>
+    <li><b>1969.</b> Renato Constantino’s lecture <i>Veneration Without Understanding</i> argued that the Americans favored Rizal over Bonifacio as national hero because he was the reformer who had not taken up arms against a colonial power.</li>
+  </ul>
+  <div class="anno"><span class="who">Historical context</span><p>The “peaceful reformist” is more than a simplification. Constantino argues it was useful to a colonial government. Other historians, Ambeth Ocampo among them, point out that Filipinos honored Rizal before the Americans did, so he was never only an American-made hero. Both sides of this debate are why we read his own papers.</p></div>
+</article>
+
+<article class="note" data-id="public-reform" data-node="reform" data-folder="public" data-title="Filipinas dentro de cien años" data-date="1889–1890" hidden>
+  <div class="stamp">For La Solidaridad · September 1889 to January 1890</div>
+  <h1 lang="es">Filipinas dentro de cien años</h1>
+  <div class="tags"><span>#node1</span><span>#reform</span><span>#lasolidaridad</span></div>
+  <p class="voice">For La Solidaridad, in installments. I am asked what will become of these Islands, and I answer as a physician must answer before the patient’s guardians, setting out plainly what will follow from each course of treatment.</p>
+  <p class="cap">One outcome he names</p>
+  <blockquote>“…remain under Spanish domination, but with more law and greater liberty…”</blockquote>
+  <p class="cap">The other</p>
+  <blockquote>“…declare themselves independent, after steeping themselves and the mother country in blood.”</blockquote>
+  <p class="cap">The Philippines a Century Hence, Derbyshire translation</p>
+  <div class="attach"><div class="doc"><svg width="18" height="18"><use href="#i-doc"/></svg></div><div><b lang="es">El Filibusterismo · Ghent, 1891</b><span>Also published. In Chapter 7, Simoun tells Basilio that the students’ campaign to Hispanize the colony amounts to asking for the erasure of Filipino nationality. Father Florentino answers him in the final chapter.</span></div></div>
+  <div class="anno"><span class="who">Historical context</span><p>Even his published writing was not simply assimilationist. In 1889 it already named independence as a possible outcome. The program of seats in the Spanish Cortes belonged to the reform movement and to La Solidaridad under Marcelo H. del Pilar. Floro Quibuyen cites a letter of 4 April 1890 in which Rizal distanced himself from that goal. Caution for Q&amp;A: Simoun is a character, not Rizal’s spokesman.</p></div>
+</article>
+
+<article class="note ruled" data-id="private-reform" data-node="reform" data-folder="private" data-title="Lieber Freund (copy)" data-date="26 Jan 1887" hidden>
+  <div class="stamp">Berlin · 26 January 1887</div>
+  <h1><span lang="de">Lieber Freund</span> <span style="font-weight:400;color:var(--muted)">(copy)</span></h1>
+  <div class="tags"><span>#node1</span><span>#letters</span></div>
+  <dl class="fields"><dt>To</dt><dd>Ferdinand Blumentritt, Leitmeritz</dd><dt>In</dt><dd>German</dd></dl>
+  <p class="voice">Copy for my own papers, of a letter to my friend in Leitmeritz, to whom I may write what I would not put before a Madrid editor.</p>
+  <blockquote>“<mark>A peaceful struggle will always be a dream</mark>, for Spain will never learn the lesson of her South American colonies.”</blockquote>
+  <blockquote>“<b>But</b>, under the present circumstances, we do not want separation from Spain.”</blockquote>
+  <p class="cap">letter to Blumentritt, 26 January 1887, as quoted by Quibuyen</p>
+  <hr>
+  <p class="cap">To the friends in Madrid · signed Laong Laan · October 1891</p>
+  <blockquote>“The field of battle is the Philippines; there is where we should be.”</blockquote>
+  <p class="cap">surviving letter fragment, Schumacher’s translation</p>
+  <div class="anno"><span class="who">Historical context</span><p>Read together, these letters suggest reform was a tactic for the present rather than his final goal. The “but” is the hinge. Quibuyen notes that some writers quote only the second sentence to make Rizal sound purely loyal. This is one historian’s reading. Others give more weight to Rizal’s attachment to Spain, so present it as an argument, not a settled fact.</p></div>
+</article>
+
+<article class="note" data-id="public-indolence" data-node="indolence" data-folder="public" data-title="Sobre la indolencia" data-date="Jul–Sep 1890" hidden>
+  <div class="stamp">For La Solidaridad · 15 July to 15 September 1890 · in five parts</div>
+  <h1 lang="es">Sobre la indolencia de los filipinos</h1>
+  <div class="tags"><span>#node2</span><span>#indolence</span></div>
+  <p class="voice">For La Solidaridad, in five parts. I do not deny the evil; I ask only that it be studied, as one studies a disease, before anyone presumes to prescribe for it.</p>
+  <p>The causes he traces:</p>
+  <ul>
+    <li>Wars, raids, and disorder that made work pointless</li>
+    <li>Forced labor and restrictions on trade</li>
+    <li>Schooling that taught natives they were inferior</li>
+  </ul>
+  <p>He cites early Spanish chroniclers such as Morga to show Filipinos trading across the region before Spanish rule. The line that matters most:</p>
+  <blockquote>“A man in the Philippines is only an individual, he is not a member of a nation. <mark>He is forbidden and denied the right of association</mark>, and is therefore weak and sluggish.”</blockquote>
+  <p class="cap">The Indolence of the Filipino, Derbyshire translation</p>
+  <p class="cap">How it gets reposted today</p>
+  <p class="strike">“Rizal said Filipinos just need to work harder.”</p>
+  <div class="anno"><span class="who">Historical context</span><p>The essay is no lecture on work ethic. It names a political lack: people denied the right to organize as a nation. His remedies were education and liberty. Its private twin shows what he did next.</p></div>
+</article>
+
+<article class="note ruled" data-id="private-indolence" data-node="indolence" data-folder="private" data-title="La Liga Filipina" data-date="3 Jul 1892" hidden>
+  <div class="stamp">Tondo, Manila · 3 July 1892</div>
+  <h1 lang="es">La Liga Filipina</h1>
+  <div class="tags"><span>#node2</span><span>#association</span></div>
+  <dl class="fields"><dt>Founded</dt><dd>3 July 1892, Tondo</dd><dt>By</dt><dd>Rizal, days after returning from Hong Kong</dd></dl>
+  <p class="cap">First aim in its constitution</p>
+  <blockquote>“To unite the whole archipelago into one compact, vigorous and homogeneous body.”</blockquote>
+  <p class="cap">Constitution of La Liga Filipina, English translation</p>
+  <div class="status"><svg width="16" height="16"><use href="#i-x"/></svg>6 July 1892 · Rizal arrested. Deported to Dapitan by decree.</div>
+  <div class="anno"><span class="who">Historical context</span><p>Two years after writing that Filipinos were denied the right of association, Rizal founded one. Three days later the colonial government arrested him. The indolence essay was a diagnosis, and the Liga was his attempt at the cure.</p></div>
+</article>
+
+<article class="note" data-id="public-dapitan" data-node="dapitan" data-folder="public" data-title="A algunos filipinos" data-date="15 Dec 1896" hidden>
+  <div class="stamp">Fort Santiago · 15 December 1896</div>
+  <h1 lang="es">A algunos filipinos</h1>
+  <div class="tags"><span>#node3</span><span>#manifesto</span></div>
+  <p>Written from his cell while awaiting trial, addressed to those in arms.</p>
+  <blockquote>“On my return from Spain I learned that my name had been in use, among some who were in arms, as a war-cry.”</blockquote>
+  <blockquote>“I was convinced that the scheme was <mark>utterly absurd</mark>, and, what was worse, would bring great suffering.”</blockquote>
+  <blockquote>“I have recommended in my writings the study of civic virtues, without which there is no redemption.”</blockquote>
+  <blockquote>“I abhor its criminal methods and disclaim all part in it… Return, then, to your homes, and may God pardon those who have worked in bad faith.”</blockquote>
+  <p class="cap">Address to Some Filipinos, 15 December 1896, Derbyshire translation</p>
+  <div class="status"><svg width="16" height="16"><use href="#i-x"/></svg>Not published. Suppressed on the Judge Advocate General’s advice to Governor-General Polavieja.</div>
+  <div class="anno"><span class="who">Historical context</span><p>He calls the scheme absurd and its methods criminal. Whether he also rejected independence itself, or only this rising at this moment, is the question historians argue over. His one public statement on the revolt never reached the public.</p></div>
+</article>
+
+<article class="note ruled" data-id="reported-dapitan" data-node="dapitan" data-folder="reported" data-title="Valenzuela in Dapitan" data-date="Jun/Jul 1896" hidden>
+  <div class="stamp">Dapitan · June or July 1896</div>
+  <h1>Valenzuela in Dapitan</h1>
+  <div class="tags"><span>#node3</span><span>#katipunan</span><span>#testimony</span></div>
+  <dl class="fields"><dt>Reported by</dt><dd>Dr. Pío Valenzuela, Katipunan emissary</dd><dt>Cover</dt><dd>Companion to a blind patient</dd></dl>
+  <p>Valenzuela’s later account: Rizal examined the blind man, found the retina damaged beyond help, and then heard the Katipunan’s plan. His conditions before any rising, as Valenzuela recalled them:</p>
+  <ul class="checks">
+    <li><label><input id="c-arms" type="checkbox"><span>Enough arms</span></label></li>
+    <li><label><input id="c-rich" type="checkbox"><span>Support of the wealthy</span></label></li>
+  </ul>
+  <p>In Valenzuela’s telling, Rizal warned that a revolt without arms and the support of the wealthy would end in a massacre.</p>
+  <hr>
+  <p class="cap">Rizal’s own account, written for his defense at trial</p>
+  <blockquote>“Don Pio Valenzuela left me convinced apparently; so much so that instead of later taking part in rebellion, he presented himself to the authorities for pardon.”</blockquote>
+  <p class="cap">Additions to his defence, December 1896, Derbyshire translation</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Point</th><th>Valenzuela</th><th>Rizal at trial</th></tr></thead>
+    <tbody>
+      <tr><td>Date</td><td>21 June 1896, in the usual telling</td><td>“the first or second of July, in 1896”</td></tr>
+      <tr><td>Advice</td><td>Wait for arms and the wealthy</td><td>The plan was absurd</td></tr>
+      <tr><td>Outcome</td><td>Katipunan pressed on</td><td>Valenzuela seemed convinced</td></tr>
+    </tbody>
+  </table></div>
+  <div class="anno"><span class="who">Historical context</span><p>Both men had reasons to shade the story. Rizal wrote while on trial for his life. Valenzuela told Spanish investigators one version in 1896 and wrote another in his later memoirs. Historians treat the conversation as contested, which is the strongest reason to distrust the clean “Reform vs. Revolution” binary.</p></div>
+</article>
+
+<article class="note" data-id="synthesis" data-node="synthesis" data-folder="pinned" data-title="Algorithm summary" data-date="For Q&amp;A" hidden>
+  <div class="stamp">Pinned · For synchronous Q&amp;A</div>
+  <h1>Algorithm summary</h1>
+  <h3>Why this matters to college students today</h3>
+  <ol>
+    <li>Heroes do not arrive with a finished blueprint. Rizal’s politics shifted through publishing, organizing, and exile, and his private papers show tensions his public writing did not.</li>
+    <li>Critical patriotism means reading primary texts in their context. A quote without its date, its audience, or its next sentence can say the opposite of what he meant.</li>
+  </ol>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Entry</th><th>For the public</th><th>Private papers and testimony</th></tr></thead>
+    <tbody>
+      <tr><td>1887–1891</td><td>Spain may keep the islands with more law and liberty, or lose them in blood.</td><td>Peaceful struggle is a dream. No separation, for now.</td></tr>
+      <tr><td>1890–1892</td><td>Filipinos are not lazy. They are denied association.</td><td>He founds an association and is exiled within days.</td></tr>
+      <tr><td>1896</td><td>The rising is absurd. Go home.</td><td>Valenzuela: wait for arms and allies. The accounts conflict.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Questions for the room</h3>
+  <ul class="checks">
+    <li><label><input id="q1" type="checkbox"><span>The manifesto was never published. Was it his public voice at all?</span></label></li>
+    <li><label><input id="q2" type="checkbox"><span>Rizal and Valenzuela disagree on the date and on the advice. Whose account would you trust, and why?</span></label></li>
+    <li><label><input id="q3" type="checkbox"><span>In 1896 Rizal volunteered as a doctor for the Spanish army in Cuba. Does that fit the revolutionary reading?</span></label></li>
+  </ul>
+  <h3>Sources</h3>
+  <ul class="sources">
+    <li>F. Quibuyen, <a href="https://www.scribd.com/doc/249944879/Rizal-and-the-Revolution" target="_blank" rel="noopener">Rizal and the Revolution</a> (from <i>Imagining the Nation</i>, 1996), for the 1887 and 1891 letters</li>
+    <li>J. Rizal, <a href="https://gutenberg.org/files/35899/35899-h/35899-h.htm" target="_blank" rel="noopener">The Philippines a Century Hence</a>, trans. C. Derbyshire (1912), incl. the 15 Dec 1896 address and defense</li>
+    <li>J. Rizal, <a href="https://www.gutenberg.org/ebooks/6885" target="_blank" rel="noopener">The Indolence of the Filipino</a>, trans. C. Derbyshire (1913)</li>
+    <li>J. Rizal, <i lang="es">El Filibusterismo</i> (1891), Ch. 7</li>
+    <li>A. Ocampo, <a href="https://opinion.inquirer.net/120375/valenzuela-150" target="_blank" rel="noopener">Valenzuela @ 150</a> and <a href="https://newsinfo.inquirer.net/120015/rizal-%E2%80%98amboy%E2%80%99-or-home-made-hero" target="_blank" rel="noopener">Rizal: ‘Amboy’ or home-made hero?</a>, Inquirer</li>
+    <li>R. Constantino, <i>Veneration Without Understanding</i> (1969)</li>
+    <li><a href="https://en.wikipedia.org/wiki/Rizal_Day" target="_blank" rel="noopener">Rizal Day</a>, for the 1898 and 1902 dates</li>
+  </ul>
+</article>
+
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  document.documentElement.lang='en';
+  var app=document.getElementById('app');
+  var notes=[].slice.call(document.querySelectorAll('.note[data-id]'));
+  var byId={}, byNode={};
+  notes.forEach(function(n){
+    byId[n.dataset.id]=n;
+    (byNode[n.dataset.node]=byNode[n.dataset.node]||{})[n.dataset.folder]=n.dataset.id;
+    var first=n.querySelector('p.voice, blockquote, .note > p:not(.cap)')||n.querySelector('p');
+    n.dataset.preview=(first?first.textContent:'').replace(/\s+/g,' ').trim();
+  });
+  var ORDER=['intro','monument','reform','indolence','dapitan','synthesis'];
+  var FOLDERS=['public','private','reported'];
+  var INFO={public:['For the public','Written for readers, 1889 to 1896'],private:['Private papers','Letters and papers he did not publish'],reported:['Shared notes','What others said he said']};
+  var SHORT={public:'Public',private:'Private',reported:'Shared notes'};
+  var state={folder:'public',id:'intro'}, q='', listFolder=null;
+
+  FOLDERS.forEach(function(f){
+    var c=notes.filter(function(n){return n.dataset.folder===f}).length;
+    document.querySelectorAll('[data-count="'+f+'"]').forEach(function(el){el.textContent=c});
+  });
+  function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+  function item(n,icon){
+    return '<button class="item" type="button" data-open="'+n.dataset.id+'" aria-current="false"><b>'+(icon?'<svg width="13" height="13"><use href="#'+icon+'"/></svg>':'')+'<span>'+esc(n.dataset.title)+'</span></b><small><i>'+esc(n.dataset.date)+'</i>'+esc(n.dataset.preview)+'</small></button>';
+  }
+  function match(n){return !q||n.textContent.toLowerCase().indexOf(q)>-1}
+  function renderList(){
+    listFolder=state.folder;
+    var pinned=notes.filter(function(n){return n.dataset.folder==='pinned'&&match(n)});
+    var inF=notes.filter(function(n){return n.dataset.folder===state.folder&&match(n)});
+    var icon={public:'',private:'i-lock',reported:'i-ear'}[state.folder];
+    var h='';
+    if(pinned.length)h+='<div class="sec"><svg width="12" height="12"><use href="#i-pin"/></svg>Pinned</div>'+pinned.map(function(n){return item(n)}).join('');
+    if(inF.length)h+='<div class="sec">'+esc(INFO[state.folder][0])+'</div>'+inF.map(function(n){return item(n,icon)}).join('');
+    if(!h)h='<div class="empty">No notes match “'+esc(q)+'”.</div>';
+    document.getElementById('items').innerHTML=h;
+    document.getElementById('list-title').textContent=INFO[state.folder][0];
+    document.getElementById('list-sub').textContent=INFO[state.folder][1];
+    document.querySelectorAll('button[data-folder]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.folder===state.folder)});
+  }
+  function markCurrent(){
+    document.querySelectorAll('.item').forEach(function(b){b.setAttribute('aria-current',b.dataset.open===state.id)});
+  }
+  function renderNote(){
+    var n=byId[state.id];
+    notes.forEach(function(x){x.hidden=x!==n});
+    var node=n.dataset.node, v=byNode[node], keys=FOLDERS.filter(function(f){return v[f]});
+    var box=document.getElementById('versions');
+    box.innerHTML=keys.length>1?'<span class="lbl">Versions</span>'+keys.map(function(f){
+      return '<button type="button" data-open="'+v[f]+'" aria-pressed="'+(v[f]===state.id)+'">'+esc(SHORT[f])+'</button>';
+    }).join(''):'';
+    document.getElementById('crumb').textContent=n.dataset.folder==='pinned'?'Pinned':INFO[n.dataset.folder][0];
+    document.getElementById('scroll').scrollTop=0;
+  }
+  function apply(){
+    var h=decodeURIComponent(location.hash.slice(1));
+    var n=byId[h];
+    if(n){
+      state.id=h;
+      if(n.dataset.folder!=='pinned')state.folder=n.dataset.folder;
+      app.dataset.mobile='note';
+    }else{
+      app.dataset.mobile='list';
+    }
+    if(listFolder!==state.folder)renderList();
+    renderNote(); markCurrent();
+  }
+  function open(id){ if(location.hash.slice(1)===id){apply();return} location.hash=id; }
+  function idForNode(node){
+    var v=byNode[node]; if(v.pinned)return v.pinned;
+    if(v[state.folder])return v[state.folder];
+    for(var i=0;i<FOLDERS.length;i++)if(v[FOLDERS[i]])return v[FOLDERS[i]];
+  }
+  function step(d){
+    var i=ORDER.indexOf(byId[state.id].dataset.node)+d;
+    if(i>=0&&i<ORDER.length)open(idForNode(ORDER[i]));
+  }
+  function cycle(){
+    var v=byNode[byId[state.id].dataset.node], keys=FOLDERS.filter(function(f){return v[f]});
+    if(keys.length<2)return;
+    var k=keys.indexOf(byId[state.id].dataset.folder);
+    open(v[keys[(k+1)%keys.length]]);
+  }
+
+  document.addEventListener('click',function(e){
+    var o=e.target.closest('[data-open]');
+    if(o){open(o.dataset.open);return}
+    var f=e.target.closest('button[data-folder]');
+    if(f){
+      state.folder=f.dataset.folder; renderList(); markCurrent();
+      var v=byNode[byId[state.id].dataset.node];
+      if(window.innerWidth>720){
+        var firstIn=notes.filter(function(n){return n.dataset.folder===state.folder})[0];
+        open(v[state.folder]||(firstIn&&firstIn.dataset.id)||state.id);
+      }
+      return;
+    }
+    var g=e.target.closest('[data-go]');
+    if(g){open(idForNode(g.dataset.go));}
+  });
+  document.getElementById('back').onclick=function(){location.hash='list'};
+  document.getElementById('q').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase();renderList();markCurrent()});
+  document.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.target.closest('input[type=search],textarea'))return;
+    var k=e.key.toLowerCase();
+    if(k==='j')step(1); else if(k==='k')step(-1); else if(k==='p')cycle();
+  });
+  window.addEventListener('hashchange',apply);
+  if(!byId[location.hash.slice(1)]&&window.innerWidth>720)history.replaceState(null,'','#intro');
+  apply();
+})();
+</script>
